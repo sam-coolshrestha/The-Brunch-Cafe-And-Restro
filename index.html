@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Brunch Cafe and Restro — Agra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --yellow: #F5C518;
+  --yellow-light: #FDE06B;
+  --orange: #E8650A;
+  --charcoal: #1A1A1A;
+  --warm-white: #FFFDF5;
+  --cream: #FFF8E7;
+  --muted: #7A6E5F;
+  --border: #EDE8DC;
+  --dark-card: #242018;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  height: 66px;
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(--yellow); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--yellow); }
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span { display: block; width: 24px; height: 2px; background: #fff; transition: 0.3s; }
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 66px; left: 0; right: 0;
+  background: var(--charcoal);
+  z-index: 99;
+  padding: 1.5rem 5vw 2rem;
+  flex-direction: column;
+  gap: 0;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.mobile-menu a:last-child { border-bottom: none; }
+
+/* ── HERO ── */
+#home {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FDE06B 0%, #F5C518 30%, #F09A0A 65%, #E8650A 100%);
+  display: flex;
+  align-items: center;
+  padding: 120px 5vw 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #1A1A1A 0px, #1A1A1A 1px,
+    transparent 1px, transparent 40px
+  );
+  pointer-events: none;
+}
+.hero-circle {
+  position: absolute;
+  right: -10vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 55vw;
+  height: 55vw;
+  max-width: 700px;
+  max-height: 700px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+.hero-circle-2 {
+  position: absolute;
+  right: 5vw;
+  top: 10%;
+  width: 20vw;
+  height: 20vw;
+  max-width: 220px;
+  max-height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 2; max-width: 680px; }
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  opacity: 0.7;
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px; height: 2px;
+  background: var(--charcoal);
+  opacity: 0.5;
+}
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 900;
+  color: var(--charcoal);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.6rem;
+}
+.hero-headline em {
+  font-style: italic;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.hero-sub {
+  font-size: 1rem;
+  color: rgba(26,26,26,0.72);
+  line-height: 1.7;
+  max-width: 460px;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+}
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-dark {
+  background: var(--charcoal);
+  color: #fff;
+  border: none;
+  padding: 0.95rem 2.2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.btn-dark:hover { background: #333; transform: translateY(-2px); }
+.btn-outline-dark {
+  background: transparent;
+  color: var(--charcoal);
+  border: 2px solid var(--charcoal);
+  padding: 0.9rem 2.2rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.btn-outline-dark:hover { background: var(--charcoal); color: #fff; transform: translateY(-2px); }
+.hero-badge {
+  position: absolute;
+  right: 6vw;
+  bottom: 12%;
+  z-index: 2;
+  background: var(--charcoal);
+  color: #fff;
+  padding: 1.4rem 1.8rem;
+  text-align: center;
+}
+.hb-stars { color: var(--yellow); font-size: 1rem; letter-spacing: 0.08em; }
+.hb-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1;
+  margin: 0.3rem 0;
+}
+.hb-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; }
+
+/* ── SECTION COMMONS ── */
+section { padding: 96px 5vw; }
+.section-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--charcoal);
+}
+.section-title.light { color: #fff; }
+
+/* ── ABOUT ── */
+#story { background: var(--warm-white); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 6vw;
+  align-items: start;
+  margin-top: 4rem;
+}
+.about-left p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 1rem;
+  margin-bottom: 1.3rem;
+  font-weight: 300;
+}
+.about-left p strong { color: var(--charcoal); font-weight: 600; }
+.about-left .section-title { margin-bottom: 2rem; }
+.about-right { display: flex; flex-direction: column; gap: 1rem; }
+.av-tall {
+  height: 260px;
+  background: linear-gradient(135deg, #3D2800 0%, #8B5E00 50%, #F5C518 100%);
+  display: flex; align-items: flex-end; padding: 1.4rem;
+  position: relative; overflow: hidden;
+}
+.av-short {
+  height: 150px;
+  background: linear-gradient(135deg, #E8650A 0%, #F5A623 100%);
+  display: flex; align-items: flex-end; padding: 1.2rem;
+  position: relative; overflow: hidden;
+}
+.av-label {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.88);
+}
+.av-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.av-short-2 {
+  height: 150px;
+  background: linear-gradient(135deg, #2A1A00 0%, #6B4000 80%, #D4A017 100%);
+  display: flex; align-items: flex-end; padding: 1.2rem;
+}
+.about-cta { margin-top: 0.5rem; }
+
+/* ── HIGHLIGHTS ── */
+#highlights { background: var(--charcoal); padding: 80px 5vw; }
+.hl-header { margin-bottom: 3.5rem; }
+.hl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.06); }
+.hl-card {
+  background: var(--dark-card);
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.hl-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.hl-card:hover { background: #2A2316; }
+.hl-card:hover::after { transform: scaleX(1); }
+.hl-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+.hl-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.hl-body {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+  line-height: 1.78;
+  font-weight: 300;
+}
+.hl-tag {
+  margin-top: 2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  border-bottom: 1px solid var(--yellow);
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+/* ── MENU ── */
+#menu { background: var(--cream); }
+.menu-header { margin-bottom: 2.5rem; }
+.menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 3rem;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.75rem 1.1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--charcoal); }
+.tab-btn.active { color: var(--charcoal); border-bottom-color: var(--yellow); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.menu-item {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  transition: background 0.15s;
+}
+.menu-item:nth-child(even) { padding-left: 2.5rem; }
+.menu-item:hover { background: rgba(245,197,24,0.06); }
+.mi-info { flex: 1; }
+.mi-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 0.3rem;
+}
+.mi-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+.mi-price { font-size: 0.85rem; font-weight: 700; color: var(--orange); white-space: nowrap; padding-top: 0.15rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--yellow);
+  color: var(--charcoal);
+  padding: 0.15rem 0.5rem;
+  margin-left: 0.45rem;
+  vertical-align: middle;
+}
+.badge-hot { background: var(--orange); color: #fff; }
+
+/* ── GALLERY ── */
+#vibe { background: var(--charcoal); padding: 80px 5vw; }
+.vibe-header { margin-bottom: 2.5rem; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 220px 180px;
+  gap: 6px;
+}
+.gallery-grid .g-item:first-child { grid-column: 1 / 3; }
+.gallery-grid .g-item:nth-child(5) { grid-column: 3 / 5; }
+.g-item { position: relative; overflow: hidden; cursor: pointer; }
+.g-fill { width: 100%; height: 100%; transition: transform 0.5s ease; }
+.g-item:hover .g-fill { transform: scale(1.06); }
+.g-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(26,26,10,0.78));
+  padding: 1.5rem 1.2rem 0.9rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(255,253,245,0.92);
+  transform: translateY(3px);
+  transition: transform 0.3s;
+}
+.g-item:hover .g-overlay { transform: translateY(0); }
+.gf1 { background: linear-gradient(135deg, #3D1E00 0%, #8B4A00 55%, #F5C518 100%); }
+.gf2 { background: linear-gradient(135deg, #1A3300 0%, #3D7A00 100%); }
+.gf3 { background: linear-gradient(135deg, #001A33 0%, #0055A5 100%); }
+.gf4 { background: linear-gradient(135deg, #33001A 0%, #8B0045 100%); }
+.gf5 { background: linear-gradient(135deg, #2A1500 0%, #6B3800 60%, #E8650A 100%); }
+.gf6 { background: linear-gradient(135deg, #001A1A 0%, #006B5A 100%); }
+
+/* ── REVIEWS ── */
+#reviews { background: var(--warm-white); }
+.reviews-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+.rating-block { text-align: right; }
+.rb-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--charcoal);
+  line-height: 1;
+}
+.rb-stars { color: var(--yellow); font-size: 1.1rem; letter-spacing: 0.1em; margin: 0.3rem 0; }
+.rb-count { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.review-card {
+  background: var(--cream);
+  padding: 2rem;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.review-card:hover { box-shadow: 0 8px 28px rgba(26,26,26,0.09); transform: translateY(-4px); }
+.rc-stars { color: var(--yellow); font-size: 0.9rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+.rc-text {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.78;
+  font-style: italic;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.rc-author { display: flex; align-items: center; gap: 0.8rem; }
+.rc-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  flex-shrink: 0;
+}
+.av-y { background: var(--yellow); }
+.av-o { background: var(--orange); color: #fff; }
+.av-g { background: #4CAF50; color: #fff; }
+.rc-name { font-size: 0.84rem; font-weight: 600; color: var(--charcoal); }
+.rc-via { font-size: 0.7rem; color: var(--muted); margin-top: 1px; }
+
+/* ── VISIT ── */
+#visit { background: var(--cream); }
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: start;
+  margin-top: 3.5rem;
+}
+.info-block { margin-bottom: 2.2rem; }
+.ib-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 0.55rem;
+}
+.ib-value { font-size: 0.97rem; color: var(--charcoal); line-height: 1.7; }
+.ib-value a { color: var(--charcoal); text-decoration: none; border-bottom: 1px solid var(--border); transition: border-color 0.2s; }
+.ib-value a:hover { border-color: var(--orange); }
+.map-box { width: 100%; height: 310px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 1.2rem; }
+.map-box iframe { width: 100%; height: 100%; border: none; }
+.swiggy-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: var(--orange);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 1.1rem;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.swiggy-btn:hover { background: #c8540a; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--charcoal);
+  padding: 56px 5vw 36px;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 2rem;
+}
+.f-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.7rem;
+}
+.f-logo span { color: var(--yellow); }
+.f-tagline {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.4);
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+  max-width: 230px;
+  line-height: 1.55;
+}
+.f-links { display: flex; flex-direction: column; gap: 0.65rem; }
+.f-links a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+.f-links a:hover { color: var(--yellow); }
+.f-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.8rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 0.55rem 1.1rem;
+  transition: all 0.2s;
+}
+.f-social a:hover { color: #fff; border-color: var(--yellow); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footer-bottom p { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+
+/* ── FADE IN ── */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.fd1 { transition-delay: 0.1s; }
+.fd2 { transition-delay: 0.2s; }
+.fd3 { transition-delay: 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-badge { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hl-grid { grid-template-columns: 1fr; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-item:nth-child(even) { padding-left: 0; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 160px 160px 160px; }
+  .gallery-grid .g-item:first-child { grid-column: 1 / 3; }
+  .gallery-grid .g-item:nth-child(5) { grid-column: auto; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-top { flex-direction: column; align-items: flex-start; }
+  .rating-block { text-align: left; }
+  .visit-grid { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; }
+}
+@media (max-width: 540px) {
+  section { padding: 68px 5vw; }
+  .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(6, 150px); }
+  .gallery-grid .g-item:first-child,
+  .gallery-grid .g-item:nth-child(5) { grid-column: auto; }
+  .tab-btn { padding: 0.6rem 0.65rem; font-size: 0.7rem; }
+  .menu-tabs { gap: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">The <span>Brunch</span> Cafe</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="#visit">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="ham" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobMenu">
+  <a href="#home" onclick="closeMob()">Home</a>
+  <a href="#story" onclick="closeMob()">Our Story</a>
+  <a href="#menu" onclick="closeMob()">Menu</a>
+  <a href="#visit" onclick="closeMob()">Visit Us</a>
+  <a href="#visit" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow fade-in">Khandari · Agra · Since Day One</p>
+    <h1 class="hero-headline fade-in fd1">
+      Agra's <em>favourite</em><br>place to eat,<br>every single day.
+    </h1>
+    <p class="hero-sub fade-in fd2">Fresh food, bold flavours, and prices that make sense. Come for the burger, stay for everything else.</p>
+    <div class="hero-ctas fade-in fd3">
+      <a href="#menu" class="btn-dark">See Our Menu</a>
+      <a href="https://swiggy.com" target="_blank" class="btn-outline-dark">Reserve via Swiggy</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="hb-stars">★★★★★</div>
+    <div class="hb-score">4.9</div>
+    <div class="hb-label">43 Reviews · Google</div>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section id="story">
+  <div class="about-grid">
+    <div class="about-left fade-in">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title">Built for Agra.<br><em style="font-style:italic; color:var(--orange)">Loved by everyone.</em></h2>
+      <p style="margin-top:2rem;">The Brunch Cafe didn't come from a corporate playbook. It came from a simple belief — that <strong>Agra deserved a spot</strong> where the food is genuinely good, the bill doesn't sting, and walking in feels like meeting an old friend.</p>
+      <p>We set up at Gihar Complex, Khandari — a neighbourhood that already had soul. Our brick walls and arched wooden booths give the space a warmth that can't be designed; it just happens when people keep coming back.</p>
+      <p>From a steaming plate of Manchurian noodles to our now-legendary <strong>Big Bite Combo</strong>, everything here is made fresh, every day. Our regulars don't just eat here — they bring their families, their dates, and their deadlines.</p>
+      <a href="#menu" class="btn-dark about-cta">Browse the Menu</a>
+    </div>
+    <div class="about-right fade-in fd1">
+      <div class="av-tall"><span class="av-label">The brick-wall booths</span></div>
+      <div class="av-row">
+        <div class="av-short"><span class="av-label">The kitchen</span></div>
+        <div class="av-short-2" style="display:flex;align-items:flex-end;padding:1.2rem;"><span class="av-label" style="font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:rgba(255,255,255,0.88);">Outdoor seating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section id="highlights">
+  <div class="hl-header fade-in">
+    <p class="section-eyebrow" style="color:var(--yellow)">What we're known for</p>
+    <h2 class="section-title light">Three reasons to<br>show up hungry.</h2>
+  </div>
+  <div class="hl-grid">
+    <div class="hl-card fade-in">
+      <span class="hl-icon">🍔</span>
+      <h3 class="hl-title">The Burgers</h3>
+      <p class="hl-body">Our Big Bite Combo has become something of a local legend. Thick patties, properly toasted buns, house sauces, and fries so good you'll order extra. At ₹349 for the full deal — nobody's complaining.</p>
+      <span class="hl-tag">Big Bite · Solo Freeze · Paneer · Chicken</span>
+    </div>
+    <div class="hl-card fade-in fd1">
+      <span class="hl-icon">🍜</span>
+      <h3 class="hl-title">The Chinese</h3>
+      <p class="hl-body">Our Indo-Chinese menu is the kind that keeps families coming back on weekends. Hakka noodles, schezwan fried rice, Manchurian gravies — wok-tossed, flavour-first, never sad or stodgy.</p>
+      <span class="hl-tag">Noodles · Fried Rice · Manchurian · Starters</span>
+    </div>
+    <div class="hl-card fade-in fd2">
+      <span class="hl-icon">✨</span>
+      <h3 class="hl-title">The Vibe</h3>
+      <p class="hl-body">Arched brick booths, warm lighting, a friendly team that remembers your order. The kind of place where a quick lunch turns into a two-hour conversation without anyone noticing. That's the Brunch Cafe energy.</p>
+      <span class="hl-tag">Good Ambience · Great Service · Come as You Are</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header fade-in">
+    <p class="section-eyebrow">The Menu</p>
+    <h2 class="section-title">Everything fresh.<br>Nothing overpriced.</h2>
+  </div>
+  <div class="menu-tabs fade-in">
+    <button class="tab-btn active" data-tab="burgers">Burgers</button>
+    <button class="tab-btn" data-tab="chinese">Chinese</button>
+    <button class="tab-btn" data-tab="momos">Momos</button>
+    <button class="tab-btn" data-tab="toast">Toast</button>
+    <button class="tab-btn" data-tab="fries">Fries</button>
+    <button class="tab-btn" data-tab="snacks">Snacks</button>
+    <button class="tab-btn" data-tab="honos">Honos</button>
+    <button class="tab-btn" data-tab="drinks">Tea & Coffee</button>
+    <button class="tab-btn" data-tab="icecream">Ice Cream</button>
+  </div>
+
+  <!-- Burgers -->
+  <div class="tab-panel active" id="tab-burgers">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Big Bite Combo<span class="badge">Best Value</span></div><div class="mi-desc">Signature patty + loaded fries + drink of choice.</div></div><div class="mi-price">₹349</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Solo Freeze Deal<span class="badge badge-hot">Hot Deal</span></div><div class="mi-desc">Classic burger + chilled beverage, solo delight.</div></div><div class="mi-price">₹299</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Classic Brunch Burger</div><div class="mi-desc">Beef/veg patty, lettuce, tomato, house mustard-mayo.</div></div><div class="mi-price">₹180</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Spicy Desi Burger</div><div class="mi-desc">Green chilli patty, crispy onions, schezwan sauce.</div></div><div class="mi-price">₹200</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Paneer Tikka Burger</div><div class="mi-desc">Chargrilled paneer, mint chutney, pickled red onion.</div></div><div class="mi-price">₹210</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Crispy Chicken Burger</div><div class="mi-desc">Buttermilk fried chicken, coleslaw, sriracha drizzle.</div></div><div class="mi-price">₹240</div></div>
+    </div>
+  </div>
+
+  <!-- Chinese -->
+  <div class="tab-panel" id="tab-chinese">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Hakka Noodles</div><div class="mi-desc">Stir-fried noodles, spring onion, soy, wok-tossed.</div></div><div class="mi-price">₹160</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Schezwan Fried Rice</div><div class="mi-desc">Bold schezwan paste, veggies, scrambled egg option.</div></div><div class="mi-price">₹170</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Veg Manchurian Gravy</div><div class="mi-desc">Fried veggie balls in tangy Manchurian sauce.</div></div><div class="mi-price">₹180</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Chilli Paneer</div><div class="mi-desc">Crispy paneer, capsicum, soy-chilli glaze.</div></div><div class="mi-price">₹200</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Spring Rolls</div><div class="mi-desc">Crispy vegetable rolls, sweet chilli dip.</div></div><div class="mi-price">₹140</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Triple Combo Platter<span class="badge">Sharing</span></div><div class="mi-desc">Rice + noodles + Manchurian — the full spread.</div></div><div class="mi-price">₹340</div></div>
+    </div>
+  </div>
+
+  <!-- Momos -->
+  <div class="tab-panel" id="tab-momos">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Steamed Veg Momos</div><div class="mi-desc">Classic Himalayan-style, cabbage-carrot filling, red chutney.</div></div><div class="mi-price">₹120</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Fried Momos</div><div class="mi-desc">Crispy-fried skin, soft filling, tangy dip.</div></div><div class="mi-price">₹140</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Pan-Fried Momos</div><div class="mi-desc">Lightly charred, soft centre, schezwan chutney.</div></div><div class="mi-price">₹150</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Tandoori Momos</div><div class="mi-desc">Smoked in the tandoor, tikka spice, mint dip.</div></div><div class="mi-price">₹170</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Chicken Momos</div><div class="mi-desc">Minced chicken, ginger-garlic, sesame oil.</div></div><div class="mi-price">₹160</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Momo Platter<span class="badge">Sharing</span></div><div class="mi-desc">Mix of steamed, fried & pan-fried — 12 pieces.</div></div><div class="mi-price">₹260</div></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="tab-panel" id="tab-toast">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Classic Butter Toast</div><div class="mi-desc">Thick-cut bread, salted butter, served hot.</div></div><div class="mi-price">₹60</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Cheese Chilli Toast<span class="badge">Fan Fave</span></div><div class="mi-desc">Melted cheese, green chilli, crispy edges.</div></div><div class="mi-price">₹110</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Masala Toast</div><div class="mi-desc">Spiced potato filling, coriander chutney, crispy.</div></div><div class="mi-price">₹100</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Veg Sandwich</div><div class="mi-desc">Cucumber, tomato, cheese, mint chutney, toasted.</div></div><div class="mi-price">₹130</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Grilled Paneer Sandwich</div><div class="mi-desc">Herbed paneer, capsicum, garlic mayo.</div></div><div class="mi-price">₹160</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">French Toast</div><div class="mi-desc">Egg-dipped bread, dusted with cinnamon sugar.</div></div><div class="mi-price">₹120</div></div>
+    </div>
+  </div>
+
+  <!-- Fries -->
+  <div class="tab-panel" id="tab-fries">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Classic Salted Fries</div><div class="mi-desc">Golden-fried, sea salt, ketchup.</div></div><div class="mi-price">₹100</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Masala Fries</div><div class="mi-desc">Chaat masala, lime, coriander toss.</div></div><div class="mi-price">₹120</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Cheese Fries</div><div class="mi-desc">Thick fries, melted nacho cheese, jalapeños.</div></div><div class="mi-price">₹150</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Loaded Fries<span class="badge badge-hot">Must Try</span></div><div class="mi-desc">Fries + cheese + sauces + crispy onions — fully loaded.</div></div><div class="mi-price">₹180</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Peri Peri Fries</div><div class="mi-desc">Peri peri dust, garlic mayo on the side.</div></div><div class="mi-price">₹130</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Waffle Fries</div><div class="mi-desc">Crinkle-cut, extra crispy, sweet chilli dip.</div></div><div class="mi-price">₹140</div></div>
+    </div>
+  </div>
+
+  <!-- Snacks -->
+  <div class="tab-panel" id="tab-snacks">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Samosa (2 pcs)</div><div class="mi-desc">Crispy pastry, spiced potato, tamarind chutney.</div></div><div class="mi-price">₹60</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Veg Patty</div><div class="mi-desc">Spiced veggie patty, bun, house sauce.</div></div><div class="mi-price">₹80</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Fresh Lime Soda</div><div class="mi-desc">Sweet, salted or masala — your call.</div></div><div class="mi-price">₹60</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Mango Shake</div><div class="mi-desc">Alphonso mango, full-fat milk, cardamom.</div></div><div class="mi-price">₹130</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Oreo Milkshake</div><div class="mi-desc">Blended Oreo, vanilla ice cream, whipped cream.</div></div><div class="mi-price">₹160</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Fresh Juice (seasonal)</div><div class="mi-desc">Ask for today's fruit — served cold, no sugar added.</div></div><div class="mi-price">₹90</div></div>
+    </div>
+  </div>
+
+  <!-- Honos -->
+  <div class="tab-panel" id="tab-honos">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Classic Hono</div><div class="mi-desc">Soft bun, mustard-ketchup, grilled sausage filling.</div></div><div class="mi-price">₹150</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Loaded Cheese Hono</div><div class="mi-desc">Cheese sauce, caramelised onion, crispy jalapeños.</div></div><div class="mi-price">₹180</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Paneer Hono</div><div class="mi-desc">Grilled paneer strips, tikka sauce, coriander.</div></div><div class="mi-price">₹170</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Grilled Veggie Sub</div><div class="mi-desc">Roasted capsicum, zucchini, garlic aioli, sub roll.</div></div><div class="mi-price">₹200</div></div>
+    </div>
+  </div>
+
+  <!-- Tea & Coffee -->
+  <div class="tab-panel" id="tab-drinks">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Masala Chai</div><div class="mi-desc">Crushed spices, strong Assam tea, ginger.</div></div><div class="mi-price">₹60</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Cold Coffee<span class="badge">Popular</span></div><div class="mi-desc">Chilled espresso blend, milk, ice, hint of vanilla.</div></div><div class="mi-price">₹130</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Cappuccino</div><div class="mi-desc">Espresso, steamed milk, light foam.</div></div><div class="mi-price">₹110</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Black Coffee</div><div class="mi-desc">Double shot espresso, served straight.</div></div><div class="mi-price">₹80</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Green Tea</div><div class="mi-desc">Premium loose-leaf, lemon and honey on the side.</div></div><div class="mi-price">₹80</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Chocolate Frappe</div><div class="mi-desc">Blended mocha, whipped cream, cocoa dust.</div></div><div class="mi-price">₹160</div></div>
+    </div>
+  </div>
+
+  <!-- Ice Cream -->
+  <div class="tab-panel" id="tab-icecream">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Single Scoop</div><div class="mi-desc">Choose from vanilla, chocolate, strawberry, mango.</div></div><div class="mi-price">₹60</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Double Scoop</div><div class="mi-desc">Two flavours, waffle cone or cup.</div></div><div class="mi-price">₹100</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Hot Brownie Sundae<span class="badge badge-hot">Best Seller</span></div><div class="mi-desc">Warm chocolate brownie, vanilla scoop, fudge drizzle.</div></div><div class="mi-price">₹200</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Thick Shake — Strawberry</div><div class="mi-desc">Real strawberry, thick-blended, whipped top.</div></div><div class="mi-price">₹160</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Thick Shake — Chocolate</div><div class="mi-desc">Dark chocolate blend, whipped cream, sprinkles.</div></div><div class="mi-price">₹160</div></div>
+      <div class="menu-item"><div class="mi-info"><div class="mi-name">Banana Split</div><div class="mi-desc">Three scoops, fresh banana, caramel, nuts, cherry.</div></div><div class="mi-price">₹220</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY / VIBE -->
+<section id="vibe">
+  <div class="vibe-header fade-in">
+    <p class="section-eyebrow" style="color:var(--yellow)">The Vibe</p>
+    <h2 class="section-title light">Six things worth<br>coming in for.</h2>
+  </div>
+  <div class="gallery-grid fade-in">
+    <div class="g-item"><div class="g-fill gf1"></div><div class="g-overlay">Big Bite Combo</div></div>
+    <div class="g-item"><div class="g-fill gf2"></div><div class="g-overlay">Loaded Fries</div></div>
+    <div class="g-item"><div class="g-fill gf3"></div><div class="g-overlay">Cold Coffee</div></div>
+    <div class="g-item"><div class="g-fill gf4"></div><div class="g-overlay">Momos</div></div>
+    <div class="g-item"><div class="g-fill gf5"></div><div class="g-overlay">Brick Wall Booths</div></div>
+    <div class="g-item"><div class="g-fill gf6"></div><div class="g-overlay">Outdoor Seating</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-top fade-in">
+    <div>
+      <p class="section-eyebrow">What people are saying</p>
+      <h2 class="section-title">43 happy guests<br>and counting.</h2>
+    </div>
+    <div class="rating-block">
+      <div class="rb-num">4.9</div>
+      <div class="rb-stars">★★★★★</div>
+      <div class="rb-count">Google Reviews · Agra</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"One of the best meals I've had in Agra for the price. The ambience is really warm — those brick walls and the arched seating make you want to stay for hours. Staff was genuinely friendly and food came out fresh."</p>
+      <div class="rc-author">
+        <div class="rc-avatar av-y">A</div>
+        <div>
+          <div class="rc-name">Ankur Sharma</div>
+          <div class="rc-via">Google Review · 2 weeks ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in fd1">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"Came here on a friend's recommendation for the burger — left having tried half the menu. The price is remarkably fair for the quality. Cold coffee is something else. Service was prompt and never felt rushed."</p>
+      <div class="rc-author">
+        <div class="rc-avatar av-o">B</div>
+        <div>
+          <div class="rc-name">Brahman Dixit</div>
+          <div class="rc-via">Google Review · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in fd2">
+      <div class="rc-stars">★★★★★</div>
+      <p class="rc-text">"The burger alone is worth the visit — easily the best in this part of Agra. The momos were also a highlight, and the coffee kept me going through a long afternoon meeting. Already planning to go back this weekend."</p>
+      <div class="rc-author">
+        <div class="rc-avatar av-g">K</div>
+        <div>
+          <div class="rc-name">Kavya Singh</div>
+          <div class="rc-via">Google Review · 3 weeks ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT US -->
+<section id="visit">
+  <p class="section-eyebrow fade-in">Find Us</p>
+  <h2 class="section-title fade-in">Open every day<br>from 10 AM.</h2>
+  <div class="visit-grid">
+    <div class="fade-in">
+      <div class="info-block">
+        <div class="ib-label">Address</div>
+        <div class="ib-value">Shop 4, Gihar Complex, Lower Ground Floor<br>Chauraha, Kendriya Hindi Sansthan Rd<br>Khandari, Agra, UP 282005</div>
+      </div>
+      <div class="info-block">
+        <div class="ib-label">Hours</div>
+        <div class="ib-value">Opens 10:00 AM · Every day<br>Takeout available all day</div>
+      </div>
+      <div class="info-block">
+        <div class="ib-label">Phone</div>
+        <div class="ib-value"><a href="tel:07017054156">070170 54156</a></div>
+      </div>
+      <div class="info-block">
+        <div class="ib-label">Average Spend</div>
+        <div class="ib-value">₹200 – ₹400 per person</div>
+      </div>
+      <div class="info-block">
+        <div class="ib-label">Reservations</div>
+        <div class="ib-value"><a href="https://swiggy.com" target="_blank">via Swiggy ↗</a></div>
+      </div>
+    </div>
+    <div class="fade-in fd1">
+      <div class="map-box">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3549.5!2d78.0188!3d27.1752!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39747106f5a31a41%3A0x17caa45e9ba5c0ac!2sGihar%20Complex%2C%20Khandari%2C%20Agra%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="The Brunch Cafe Location">
+        </iframe>
+      </div>
+      <a href="https://swiggy.com" target="_blank" class="swiggy-btn">Reserve a Table via Swiggy →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="f-logo">The <span>Brunch</span> Cafe and Restro</div>
+      <div class="f-tagline">"Fresh food. Good vibes. Agra's favourite hangout."</div>
+    </div>
+    <div class="f-links">
+      <a href="#home">Home</a>
+      <a href="#story">Our Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit Us</a>
+      <a href="#visit">Contact</a>
+    </div>
+    <div class="f-social">
+      <a href="https://instagram.com" target="_blank">
+        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @thebrunchcafe.agra
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 The Brunch Cafe and Restro, Agra. All rights reserved.</p>
+    <p>Gihar Complex, Khandari, Agra — 070170 54156</p>
+  </div>
+</footer>
+
+<script>
+  // Navbar shadow on scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+
+  // Hamburger
+  const ham = document.getElementById('ham');
+  const mob = document.getElementById('mobMenu');
+  ham.addEventListener('click', () => mob.classList.toggle('open'));
+  function closeMob() { mob.classList.remove('open'); }
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Fade-in on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // Animate hero on load
+  document.querySelectorAll('#home .fade-in').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 200 + i * 150);
+  });
+</script>
+</body>
+</html>
